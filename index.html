@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 5: Enfoques Cuantitativos y Cualitativos</title>
+    <style>
+        /* =========================================
+           VARIABLES DE DISEÑO Y COLORES
+           ========================================= */
+        :root {
+            --color-fondo: #f4f7f6;
+            --color-blanco: #ffffff;
+            --color-texto: #2c3e50;
+            --color-primario: #3498db; /* Cuantitativo = Azul */
+            --color-secundario: #9b59b6; /* Cualitativo = Morado */
+            --color-acento: #f39c12; /* Mixto = Naranja */
+            --color-exito: #2ecc71;
+            --color-error: #e74c3c;
+            --color-m1: #2980b9;
+            --color-m2: #8e44ad;
+            --color-m3: #27ae60;
+            --color-m4: #d35400;
+            --color-m5: #c0392b;
+            --color-m6: #f39c12; 
+            --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --sombra-fuerte: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --borde-radio: 15px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Times New Roman', Times, serif; 
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+        }
+
+        h1, h2, h3 { text-align: center; margin-top: 0; }
+
+        .app-container {
+            width: 100%; max-width: 1000px; padding: 20px;
+            margin-top: 40px; margin-bottom: 40px;
+            background: var(--color-blanco); border-radius: var(--borde-radio);
+            box-shadow: var(--sombra-fuerte); position: relative;
+        }
+
+        /* =========================================
+           ANIMACIONES INNOVADORAS
+           ========================================= */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes shake { 
+            0%, 100% { transform: translateX(0); } 
+            25%, 75% { transform: translateX(-10px); } 
+            50% { transform: translateX(10px); } 
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+        @keyframes shrinkBar {
+            from { width: 100%; background-color: var(--color-exito); }
+            to { width: 0%; background-color: var(--color-error); }
+        }
+
+        .anim-shake { animation: shake 0.4s ease-in-out; border-color: var(--color-error) !important; background-color: #fdedec !important;}
+        .anim-pulse { animation: pulse 1.5s infinite; border-color: var(--color-exito) !important; background-color: #eaaf1 !important;}
+
+        /* =========================================
+           BOTONES Y CONTROLES GLOBALES
+           ========================================= */
+        .btn {
+            font-family: 'Times New Roman', Times, serif; font-size: 1.1rem;
+            padding: 12px 25px; border: none; border-radius: 30px;
+            cursor: pointer; font-weight: bold; color: var(--color-blanco);
+            background: linear-gradient(135deg, var(--color-primario), #2980b9);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+            margin: 10px; display: inline-block;
+        }
+        .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6); }
+        .btn-deshabilitado { background: #bdc3c7 !important; box-shadow: none !important; cursor: not-allowed !important; transform: none !important; }
+        .btn-secundario { background: linear-gradient(135deg, #7f8c8d, #95a5a6); box-shadow: 0 4px 15px rgba(127, 140, 141, 0.4); }
+        .btn-accion { background: linear-gradient(135deg, var(--color-acento), #e67e22); box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4); }
+        .btn-cuanti { background: linear-gradient(135deg, var(--color-primario), #2980b9); box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); }
+        .btn-cuali { background: linear-gradient(135deg, var(--color-secundario), #8e44ad); box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4); }
+
+        /* =========================================
+           PANTALLAS Y HUB
+           ========================================= */
+        .pantalla { display: none; animation: fadeIn 0.5s ease; }
+        .pantalla.activa { display: block; }
+        
+        #pantalla-login { text-align: center; padding: 40px 20px; }
+        .input-nombre {
+            font-family: inherit; font-size: 1.2rem; padding: 15px 20px; width: 80%; max-width: 400px;
+            border: 2px solid var(--color-primario); border-radius: 30px; outline: none; margin: 20px 0; text-align: center;
+        }
+
+        .cabecera-hub { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #bdc3c7; padding-bottom: 10px; margin-bottom: 20px; }
+        .grid-misiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .tarjeta-mision { background: #fff; border-radius: var(--borde-radio); padding: 20px; text-align: center; border: 2px solid #ecf0f1; box-shadow: var(--sombra-suave); transition: all 0.3s; position: relative; overflow: hidden; }
+        .tarjeta-mision:hover { transform: translateY(-5px); box-shadow: var(--sombra-fuerte); border-color: var(--color-primario);}
+        .badge-estado { position: absolute; top: 10px; right: -30px; color: white; padding: 5px 30px; transform: rotate(45deg); font-size: 0.8rem; font-weight: bold; display: none; }
+        .tarjeta-mision.completada { border-color: var(--color-exito); background-color: #f0fdf4; }
+        .tarjeta-mision.completada .badge-estado { display: block; background: var(--color-exito); }
+        .tarjeta-mision.fallada { border-color: var(--color-error); background-color: #fdedec; }
+        .tarjeta-mision.fallada .badge-estado { display: block; background: var(--color-error); }
+        .icono-mision { font-size: 3.5rem; margin-bottom: 10px; transition: transform 0.3s;}
+        .tarjeta-mision:hover .icono-mision { transform: scale(1.2) rotate(5deg); }
+
+        .contexto-caja { background: linear-gradient(to right, #f8f9fa, #e9ecef); border-left: 5px solid var(--color-acento); padding: 15px; border-radius: 0 10px 10px 0; font-style: italic; margin-bottom: 20px; font-size: 1.1rem; }
+        .feedback-box { padding: 15px; border-radius: 10px; margin-top: 20px; font-weight: bold; text-align: center; display: none; animation: pop 0.3s ease; font-size: 1.1rem; }
+        .feedback-correcto { background: #d4edda; color: #155724; border: 2px solid #c3e6cb; display: block; }
+        .feedback-incorrecto { background: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; display: block; }
+
+        /* =========================================
+           JUEGO 1: CINTA DE TIEMPO (RAPIDEZ)
+           ========================================= */
+        .cinta-container { text-align: center; background: #fff; padding: 30px; border-radius: 10px; border: 2px solid #ddd; box-shadow: var(--sombra-suave); margin-bottom: 20px;}
+        .cinta-palabra { font-size: 2rem; font-weight: bold; color: var(--color-texto); margin-bottom: 20px; min-height: 50px;}
+        .barra-tiempo-bg { width: 100%; height: 20px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+        .barra-tiempo-fill { height: 100%; width: 100%; background: var(--color-exito); border-radius: 10px; }
+        .animating-bar { animation: shrinkBar 5s linear forwards; }
+
+        /* =========================================
+           JUEGO 2: DECODIFICADOR (MATRIZ HACKER)
+           ========================================= */
+        .matriz-hacker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #2c3e50; padding: 15px; border-radius: 10px; border: 4px solid #34495e;}
+        .celda-hacker { background: #34495e; color: #ecf0f1; padding: 20px; text-align: center; font-family: monospace; font-size: 1rem; cursor: pointer; border-radius: 5px; border: 2px solid transparent; transition: all 0.2s;}
+        .celda-hacker:hover { background: #465c72; }
+        .celda-hacker.hackeada { background: rgba(46, 204, 113, 0.2); border-color: var(--color-exito); color: var(--color-exito); font-weight: bold; transform: scale(0.95); box-shadow: inset 0 0 10px var(--color-exito);}
+
+        /* =========================================
+           JUEGO 3: LABERINTO METODOLÓGICO
+           ========================================= */
+        .laberinto-room { background: #fafafa; border: 2px solid #bdc3c7; border-radius: 10px; padding: 30px; text-align: center; margin-bottom: 20px; transition: all 0.3s;}
+        .lab-pregunta { font-size: 1.4rem; font-weight: bold; margin-bottom: 20px; color: var(--color-texto); }
+        .lab-opciones { display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: 0 auto; }
+        .btn-lab { font-family: inherit; font-size: 1.1rem; padding: 15px; border: 2px solid var(--color-borde); border-radius: 8px; background: white; cursor: pointer; transition: all 0.2s;}
+        .btn-lab:hover { background: #e3f2fd; border-color: var(--color-primario); }
+
+        /* =========================================
+           JUEGO 4: RADAR DE INSTRUMENTOS
+           ========================================= */
+        .radar-box { background: #fff; border: 3px solid var(--color-texto); padding: 30px; border-radius: 15px; text-align: center; position: relative;}
+        .radar-instrumento { font-size: 2rem; font-weight: bold; color: var(--color-acento); margin-bottom: 30px; animation: pop 1s infinite alternate;}
+        .radar-controles { display: flex; justify-content: space-around; gap: 10px;}
+        .btn-radar { flex: 1; padding: 15px; font-size: 1.2rem; font-weight: bold; border-radius: 10px; border: 2px solid transparent; cursor: pointer; font-family: inherit; color: white;}
+        .btn-radar:hover { transform: scale(1.05); }
+
+        /* =========================================
+           JUEGO 5: PIRÁMIDE DEDUCTIVA
+           ========================================= */
+        .piramide-container { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: 20px;}
+        .bloque-piramide { height: 50px; background: #ecf0f1; border: 2px dashed #bdc3c7; display: flex; align-items: center; justify-content: center; font-weight: bold; transition: all 0.3s; border-radius: 5px;}
+        .bloque-lleno { background: var(--color-primario); color: white; border-style: solid; border-color: #2980b9;}
+        /* Tamaños de la pirámide */
+        #bloque-1 { width: 40%; } #bloque-2 { width: 60%; } #bloque-3 { width: 80%; } #bloque-4 { width: 100%; }
+        
+        .piezas-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px;}
+        .pieza-btn { background: white; border: 2px solid var(--color-primario); padding: 10px 20px; border-radius: 20px; cursor: pointer; font-family: inherit; font-weight: bold; transition: 0.2s;}
+        .pieza-btn:hover { background: var(--color-primario); color: white;}
+
+        /* =========================================
+           JUEGO 6: LA LICUADORA MIXTA
+           ========================================= */
+        .licuadora-box { display: flex; justify-content: center; align-items: center; gap: 20px; background: #fafafa; padding: 30px; border-radius: 15px; border: 2px solid #ccc;}
+        .ingrediente-slot { width: 45%; padding: 20px; border: 3px dashed #bdc3c7; border-radius: 10px; background: white; text-align: center; cursor: pointer; min-height: 150px; display: flex; flex-direction: column; justify-content: center;}
+        .ingrediente-slot:hover { background: #f0f0f0; }
+        .slot-cuanti { border-color: var(--color-primario); color: var(--color-primario); }
+        .slot-cuali { border-color: var(--color-secundario); color: var(--color-secundario); }
+        .ing-activo { background: #e8f4f8; font-weight: bold; color: #333; border-style: solid;}
+
+        /* Modales ocultos para selección */
+        .modal-seleccion { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.95); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 20px;}
+        .opcion-lic { width: 80%; padding: 15px; margin: 10px; background: white; border: 2px solid #ccc; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 1.1rem; transition: 0.2s;}
+        .opcion-lic:hover { border-color: var(--color-acento); background: #fdf2e9;}
+
+        /* =========================================
+           EXAMEN FINAL
+           ========================================= */
+        .grid-examen { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        @media (max-width: 768px) { .grid-examen { grid-template-columns: 1fr; } }
+        .columna-examen { border: 2px solid #ecf0f1; border-radius: 10px; padding: 15px; background: #fff; }
+        .concepto-btn { display: block; width: 100%; padding: 12px; margin-bottom: 8px; background: #e8f4f8; border: 2px solid #b3d4fc; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 1rem; text-align: left; transition: all 0.2s; }
+        .concepto-btn:hover { background: #cce4f7; }
+        .concepto-btn.activo { background: var(--color-acento); color: white; border-color: #d68910; transform: scale(1.02); }
+        .concepto-btn.emparejado { display: none; }
+        .definicion-slot { padding: 15px; margin-bottom: 10px; border: 2px dashed #bdc3c7; border-radius: 8px; cursor: pointer; background: #fafafa; transition: all 0.2s; position: relative; }
+        .definicion-slot:hover { background: #f0f0f0; border-color: var(--color-primario); }
+        .definicion-slot.lleno { border-style: solid; background: #eafaf1; border-color: var(--color-exito); cursor: default; }
+        .badge-respuesta { display: inline-block; background: var(--color-acento); color: white; padding: 3px 8px; border-radius: 12px; font-size: 0.9rem; margin-bottom: 5px; font-weight: bold; }
+
+        /* =========================================
+           ELEMENTOS GLOBALES DE UI
+           ========================================= */
+        #conexion-status { position: fixed; top: 0; left: 0; width: 100%; text-align: center; padding: 8px; font-size: 0.9rem; font-weight: bold; z-index: 1000; color: white; }
+        .online-bg { background-color: var(--color-exito); }
+        .offline-bg { background-color: var(--color-error); }
+        #autor-footer { position: fixed; bottom: 5px; right: 10px; font-size: 12px; color: #2c3e50; z-index: 1000; background: rgba(255,255,255,0.95); padding: 5px 10px; border-radius: 10px; font-weight: bold; border: 1px solid #bdc3c7; box-shadow: var(--sombra-suave); }
+    </style>
+</head>
+<body>
+
+    <!-- Red y Autor -->
+    <div id="conexion-status" class="online-bg">📡 Comprobando estado de red...</div>
+    <div id="autor-footer">Desarrollado por: Aslin Gonzalo Botello Plata 🧑‍🏫</div>
+
+    <div class="app-container">
+
+        <!-- ==========================================
+             PANTALLA 1: LOGIN
+             ========================================== -->
+        <div id="pantalla-login" class="pantalla activa">
+            <h1 style="font-size: 2.5rem; color: var(--color-primario);">⚖️ Unidad 5: Enfoques de Investigación</h1>
+            <h3>Seminario de Investigación I - Minijuegos Interactivos</h3>
+            <p style="font-size: 1.2rem; color: #7f8c8d;">Cuantitativo, Cualitativo y Mixto. Elige tu camino metodológico.</p>
+            <div style="font-size: 5rem; margin: 20px 0; animation: pop 2s infinite;">📊🧠🔬</div>
+            <p>Para registrar tu progreso y generar tu certificado, ingresa tu nombre completo:</p>
+            <input type="text" id="input-nombre" class="input-nombre" placeholder="Ej: Aslin Botello" autocomplete="off">
+            <br>
+            <button class="btn" onclick="iniciarAventura()">Entrar a la Matriz 🚀</button>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 2: HUB DE MISIONES
+             ========================================== -->
+        <div id="pantalla-hub" class="pantalla">
+            <div class="cabecera-hub">
+                <div>
+                    <h2 style="margin:0; color: var(--color-primario);">🗺️ Matriz Metodológica</h2>
+                    <span>Investigador/a: <strong id="display-nombre" style="color:var(--color-acento);"></strong></span>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 2rem;">🏆</span><br>
+                    <strong>Progreso: <span id="contador-progreso">0</span>/6</strong>
+                </div>
+            </div>
+
+            <p style="text-align: center; color: #7f8c8d; margin-bottom: 20px;">
+                Debes <strong>superar</strong> los 6 retos paradigmáticos para desbloquear el Examen Final. <br>
+                <em>Nota: Tienes hasta <strong>3 intentos</strong> por misión. ¡Mucha lógica!</em>
+            </p>
+
+            <div class="grid-misiones">
+                <div class="tarjeta-mision" id="tarjeta-m1">
+                    <div class="badge-estado" id="badge-m1"></div>
+                    <div class="icono-mision" style="color: var(--color-m1);">⏱️</div>
+                    <h3>1. La Cinta de Tiempo</h3>
+                    <p>Decisiones bajo presión.</p>
+                    <button id="btn-m1" class="btn" onclick="abrirMision(1)" style="background:var(--color-m1);">Jugar ➡️</button>
+                </div>
+                <div class="tarjeta-mision" id="tarjeta-m2">
+                    <div class="badge-estado" id="badge-m2"></div>
+                    <div class="icono-mision" style="color: var(--color-m2);">💻</div>
+                    <h3>2. El Decodificador</h3>
+                    <p>Hackea la matriz cualitativa.</p>
+                    <button id="btn-m2" class="btn" onclick="abrirMision(2)" style="background:var(--color-m2);">Jugar ➡️</button>
+                </div>
+                <div class="tarjeta-mision" id="tarjeta-m3">
+                    <div class="badge-estado" id="badge-m3"></div>
+                    <div class="icono-mision" style="color: var(--color-m3);">🚪</div>
+                    <h3>3. El Laberinto</h3>
+                    <p>Aventura textual de diseño.</p>
+                    <button id="btn-m3" class="btn" onclick="abrirMision(3)" style="background:var(--color-m3);">Jugar ➡️</button>
+                </div>
+                <div class="tarjeta-mision" id="tarjeta-m4">
+                    <div class="badge-estado" id="badge-m4"></div>
+                    <div class="icono-mision" style="color: var(--color-m4);">📡</div>
+                    <h3>4. Radar de Herramientas</h3>
+                    <p>Calibra los instrumentos.</p>
+                    <button id="btn-m4" class="btn" onclick="abrirMision(4)" style="background:var(--color-m4);">Jugar ➡️</button>
+                </div>
+                <div class="tarjeta-mision" id="tarjeta-m5">
+                    <div class="badge-estado" id="badge-m5"></div>
+                    <div class="icono-mision" style="color: var(--color-m5);">🔺</div>
+                    <h3>5. Pirámide Deductiva</h3>
+                    <p>Construye el método lógico.</p>
+                    <button id="btn-m5" class="btn" onclick="abrirMision(5)" style="background:var(--color-m5);">Jugar ➡️</button>
+                </div>
+                <div class="tarjeta-mision" id="tarjeta-m6">
+                    <div class="badge-estado" id="badge-m6"></div>
+                    <div class="icono-mision" style="color: var(--color-m6);">🌪️</div>
+                    <h3>6. La Licuadora Mixta</h3>
+                    <p>Triangula la investigación.</p>
+                    <button id="btn-m6" class="btn" onclick="abrirMision(6)" style="background:var(--color-m6);">Jugar ➡️</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; border-top: 2px solid #ecf0f1; padding-top: 20px;">
+                <button id="btn-evaluacion" class="btn btn-deshabilitado" onclick="abrirEvaluacion()" disabled>🔒 Examen Final Bloqueado</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MISIONES INTERACTIVAS: UNIDAD 5
+             ========================================== -->
+        
+        <!-- Misión 1: La Cinta de Tiempo -->
+        <div id="pantalla-m1" class="pantalla">
+            <h2 style="color: var(--color-m1);">⏱️ Misión 1: La Cinta de Tiempo</h2>
+            <div class="contexto-caja">
+                Aparecerán características de paradigmas. Tienes <strong>5 segundos</strong> para dictaminar si pertenecen al enfoque Cuantitativo o Cualitativo antes de que la barra se agote. ¡Necesitas 4 aciertos seguidos!
+            </div>
+            
+            <div class="cinta-container">
+                <div id="cinta-estado" style="font-weight:bold; color:var(--color-acento); margin-bottom:10px;">Palabra 1 de 4</div>
+                <div class="barra-tiempo-bg"><div class="barra-tiempo-fill" id="m1-barra"></div></div>
+                <div class="cinta-palabra" id="m1-palabra">¿Listo?</div>
+                
+                <div style="display:flex; justify-content:center; gap:20px; margin-top:20px;">
+                    <button class="btn btn-cuanti" id="btn-m1-cuanti" onclick="cintaRespuesta('cuanti')" disabled>📊 CUANTITATIVO</button>
+                    <button class="btn btn-cuali" id="btn-m1-cuali" onclick="cintaRespuesta('cuali')" disabled>🗣️ CUALITATIVO</button>
+                </div>
+                <button class="btn btn-accion" id="btn-m1-start" onclick="iniciarCinta()" style="margin-top:20px;">▶️ INICIAR CINTA</button>
+            </div>
+
+            <div class="feedback-box" id="feedback-m1"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secundario" onclick="volverHub()">↩️ Abandonar Cinta</button>
+            </div>
+        </div>
+
+        <!-- Misión 2: El Decodificador (Matriz) -->
+        <div id="pantalla-m2" class="pantalla">
+            <h2 style="color: var(--color-m2);">💻 Misión 2: El Decodificador de Matrices</h2>
+            <div class="contexto-caja" style="border-left-color: var(--color-m2);">
+                El servidor contiene datos mezclados. Tu misión es hacer clic y "hackear" <strong>ÚNICAMENTE las 4 celdas que contienen datos CUALITATIVOS</strong>. Si seleccionas un dato numérico/estadístico, el sistema colapsará.
+            </div>
+            
+            <div class="matriz-hacker" id="matriz-m2">
+                <!-- Generado por JS -->
+            </div>
+            
+            <div class="feedback-box" id="feedback-m2"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-accion" id="btn-eval-m2" onclick="evaluarM2()">💻 Extraer Datos</button>
+                <button class="btn btn-secundario" onclick="volverHub()">↩️ Salir de la Matriz</button>
+            </div>
+        </div>
+
+        <!-- Misión 3: El Laberinto Metodológico -->
+        <div id="pantalla-m3" class="pantalla">
+            <h2 style="color: var(--color-m3);">🚪 Misión 3: El Laberinto Metodológico</h2>
+            <div class="contexto-caja" style="border-left-color: var(--color-m3);">
+                <strong>Escenario:</strong> Estás diseñando un estudio con enfoque estrictamente <strong>CUANTITATIVO</strong>. Para salir del laberinto, toma las 3 decisiones de diseño correctas. Un error y te perderás.
+            </div>
+            
+            <div class="laberinto-room" id="lab-room">
+                <div class="lab-pregunta" id="lab-pregunta">Cargando escenario...</div>
+                <div class="lab-opciones" id="lab-opciones">
+                    <!-- Botones JS -->
+                </div>
+            </div>
+
+            <div class="feedback-box" id="feedback-m3"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secundario" id="btn-volver-m3" onclick="volverHub()">↩️ Retirarse</button>
+            </div>
+        </div>
+
+        <!-- Misión 4: Radar de Herramientas -->
+        <div id="pantalla-m4" class="pantalla">
+            <h2 style="color: var(--color-m4);">📡 Misión 4: Radar de Herramientas</h2>
+            <div class="contexto-caja" style="border-left-color: var(--color-m4);">
+                Identifica a qué paradigma pertenece el instrumento de recolección de datos que aparece en el radar. Debes calibrar 3 instrumentos seguidos.
+            </div>
+            
+            <div class="radar-box">
+                <div style="color: #7f8c8d; font-weight:bold; margin-bottom:10px;" id="m4-contador">Instrumento 1 de 3</div>
+                <div class="radar-instrumento" id="m4-instrumento">"Cuestionario con Escala de Likert"</div>
+                <div class="radar-controles">
+                    <button class="btn-radar" style="background:var(--color-primario);" onclick="calibrarRadar('cuanti')">100% Cuantitativo</button>
+                    <button class="btn-radar" style="background:var(--color-acento);" onclick="calibrarRadar('mixto')">Enfoque Mixto</button>
+                    <button class="btn-radar" style="background:var(--color-secundario);" onclick="calibrarRadar('cuali')">100% Cualitativo</button>
+                </div>
+            </div>
+
+            <div class="feedback-box" id="feedback-m4"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-secundario" onclick="volverHub()">↩️ Apagar Radar</button>
+            </div>
+        </div>
+
+        <!-- Misión 5: Pirámide Deductiva -->
+        <div id="pantalla-m5" class="pantalla">
+            <h2 style="color: var(--color-m5);">🔺 Misión 5: La Pirámide Deductiva</h2>
+            <div class="contexto-caja" style="border-left-color: var(--color-m5);">
+                El enfoque cuantitativo utiliza la lógica <strong>Deductiva</strong> (De lo general a lo particular). Construye la pirámide metodológica haciendo clic en las piezas en el orden correcto, desde la cúspide (paso 1) hasta la base (paso 4).
+            </div>
+            
+            <div class="piramide-container">
+                <div class="bloque-piramide" id="bloque-1">1. (Vacío)</div>
+                <div class="bloque-piramide" id="bloque-2">2. (Vacío)</div>
+                <div class="bloque-piramide" id="bloque-3">3. (Vacío)</div>
+                <div class="bloque-piramide" id="bloque-4">4. (Vacío)</div>
+            </div>
+
+            <div class="piezas-pool" id="pool-m5">
+                <button class="pieza-btn" onclick="agregarBloque(this, 'Recolección de Datos Empíricos')">Recolección de Datos Empíricos</button>
+                <button class="pieza-btn" onclick="agregarBloque(this, 'Confirmación o Rechazo')">Confirmación o Rechazo</button>
+                <button class="pieza-btn" onclick="agregarBloque(this, 'Teoría / Postulado General')">Teoría / Postulado General</button>
+                <button class="pieza-btn" onclick="agregarBloque(this, 'Deducción de la Hipótesis')">Deducción de la Hipótesis</button>
+            </div>
+
+            <div class="feedback-box" id="feedback-m5"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-accion" id="btn-eval-m5" onclick="evaluarM5()" style="display:none;">🔺 Verificar Pirámide</button>
+                <button class="btn btn-secundario" onclick="limpiarM5(true)">🔄 Desarmar</button>
+                <button class="btn btn-secundario" onclick="volverHub()">↩️ Salir</button>
+            </div>
+        </div>
+
+        <!-- Misión 6: La Licuadora Mixta -->
+        <div id="pantalla-m6" class="pantalla">
+            <h2 style="color: var(--color-m6);">🌪️ Misión 6: La Licuadora Mixta</h2>
+            <div class="contexto-caja" style="border-left-color: var(--color-m6);">
+                <strong>El Problema:</strong> "Queremos conocer el nivel de ingresos de una comunidad y al mismo tiempo entender cómo se sienten respecto a la pobreza." <br><br>
+                <strong>Misión:</strong> Para lograr una <em>Triangulación Mixta</em> perfecta, elige una técnica cuantitativa y una cualitativa que se complementen.
+            </div>
+            
+            <div class="licuadora-box">
+                <div class="ingrediente-slot slot-cuanti" id="slot-cuanti" onclick="abrirModalLic('cuanti')">
+                    <span style="font-size:3rem;">📊</span><br>+ Agregar Técnica Cuantitativa
+                </div>
+                <div style="font-size:3rem; animation: shake 2s infinite;">🌪️</div>
+                <div class="ingrediente-slot slot-cuali" id="slot-cuali" onclick="abrirModalLic('cuali')">
+                    <span style="font-size:3rem;">🗣️</span><br>+ Agregar Técnica Cualitativa
+                </div>
+            </div>
+
+            <!-- Modales de Selección -->
+            <div class="modal-seleccion" id="modal-lic-cuanti">
+                <h3 style="color:var(--color-primario);">Selecciona Técnica Cuantitativa</h3>
+                <button class="opcion-lic" onclick="seleccionarIngrediente('cuanti', 'Encuesta Demográfica y de Ingresos (Cerrada)', true)">A) Encuesta Demográfica y de Ingresos (Cerrada)</button>
+                <button class="opcion-lic" onclick="seleccionarIngrediente('cuanti', 'Entrevista a profundidad sobre economía', false)">B) Entrevista a profundidad sobre economía</button>
+                <button class="opcion-lic" onclick="seleccionarIngrediente('cuanti', 'Observación libre de la comunidad', false)">C) Observación libre de la comunidad</button>
+            </div>
+            <div class="modal-seleccion" id="modal-lic-cuali">
+                <h3 style="color:var(--color-secundario);">Selecciona Técnica Cualitativa</h3>
+                <button class="opcion-lic" onclick="seleccionarIngrediente('cuali', 'Censo Nacional de Población', false)">A) Censo Nacional de Población</button>
+                <button class="opcion-lic" onclick="seleccionarIngrediente('cuali', 'Revisión de Base de Datos del Banco', false)">B) Revisión de Base de Datos del Banco</button>
+                <button class="opcion-lic" onclick="seleccionarIngrediente('cuali', 'Grupos Focales para escuchar experiencias de vida', true)">C) Grupos Focales para escuchar experiencias de vida</button>
+            </div>
+
+            <div class="feedback-box" id="feedback-m6"></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-accion" id="btn-eval-m6" onclick="evaluarM6()">🌪️ Licuar Métodos (Triangular)</button>
+                <button class="btn btn-secundario" onclick="volverHub()">↩️ Salir</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA EVALUACIÓN FINAL
+             ========================================== -->
+        <div id="pantalla-evaluacion" class="pantalla">
+            <h2 style="color: var(--color-secundario);">🎓 Evaluación Final: Emparejamiento con Emojis</h2>
+            <p style="text-align: center;">Haz clic en un concepto y luego en su definición. Si aciertas, se revelará el emoji de la victoria.</p>
+            <p id="estado-errores" style="text-align: center; color: var(--color-error); font-weight: bold; font-size: 1.2rem; background: #fdedec; padding: 10px; border-radius: 8px; border: 1px solid var(--color-error); max-width: 300px; margin: 0 auto 20px auto;">Errores: 0 / 5</p>
+            
+            <div class="grid-examen">
+                <div class="columna-examen" id="col-conceptos"><h3 style="background:var(--color-primario); color:white; padding:10px; border-radius:5px;">🧠 Conceptos</h3></div>
+                <div class="columna-examen" id="col-definiciones"><h3 style="background:var(--color-secundario); color:white; padding:10px; border-radius:5px;">📖 Definiciones</h3></div>
+            </div>
+
+            <div class="feedback-box" id="feedback-examen"></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-accion" id="btn-terminar-examen" onclick="generarYDescargarCertificado()" style="display:none; font-size: 1.2rem; animation: pulse 2s infinite;">🏆 Descargar Certificado PDF</button>
+                <button class="btn btn-secundario" id="btn-reiniciar-app" onclick="location.reload()" style="display:none; font-size: 1.2rem;">🔄 Reiniciar Aplicación</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         LÓGICA JAVASCRIPT GAMIFICADA
+         ========================================== -->
+    <script>
+        // --- 1. RED ---
+        function verificarRed() {
+            const banner = document.getElementById('conexion-status');
+            if(navigator.onLine) { banner.className = 'online-bg'; banner.innerHTML = '🌐 Estado: Conectado a Internet'; } 
+            else { banner.className = 'offline-bg'; banner.innerHTML = '⚡ Estado: Modo Offline Activo'; }
+        }
+        window.addEventListener('online', verificarRed);
+        window.addEventListener('offline', verificarRed);
+        verificarRed();
+
+        // --- 2. ESTADO GLOBAL ---
+        const gameState = { 
+            nombre: "", 
+            inicioMs: 0, 
+            misiones: { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null },
+            intentos: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } 
+        };
+
+        function mostrarPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0, 0);
+        }
+
+        function iniciarAventura() {
+            const input = document.getElementById('input-nombre').value.trim();
+            if(input.length < 3) { alert("Ingresa tu nombre completo."); return; }
+            gameState.nombre = input; gameState.inicioMs = Date.now();
+            document.getElementById('display-nombre').innerText = input;
+            mostrarPantalla('pantalla-hub');
+        }
+
+        function volverHub() { actualizarHub(); mostrarPantalla('pantalla-hub'); }
+
+        function procesarIntento(numMision, esCorrecto, feedbackBox, msjExito, msjFallo) {
+            const f = document.getElementById(feedbackBox);
+            f.style.display = "block";
+            
+            if(esCorrecto) {
+                f.className = 'feedback-box feedback-correcto anim-pulse'; 
+                f.innerHTML = "¡Excelente! " + msjExito + " ✅<br><small>Volviendo a la Matriz...</small>";
+                gameState.misiones[numMision] = true;
+                let btnEval = document.getElementById('btn-eval-m'+numMision);
+                if(btnEval) btnEval.style.display = 'none';
+                setTimeout(() => { volverHub(); }, 4000);
+            } else {
+                gameState.intentos[numMision]++;
+                let intentosRestantes = 3 - gameState.intentos[numMision];
+                
+                if (intentosRestantes > 0) {
+                    f.className = 'feedback-box feedback-incorrecto anim-shake'; 
+                    f.innerHTML = "Incorrecto. " + msjFallo + " ❌<br><small>Te quedan " + intentosRestantes + " intento(s). Volviendo al Menú para reintentar...</small>";
+                    let btnEval = document.getElementById('btn-eval-m'+numMision);
+                    if(btnEval) btnEval.style.display = 'none';
+                    setTimeout(() => { volverHub(); }, 4000);
+                } else {
+                    f.className = 'feedback-box feedback-incorrecto anim-shake'; 
+                    f.innerHTML = "Incorrecto. " + msjFallo + " ❌<br><small>Agotaste tus 3 intentos. Volviendo a la Matriz...</small>";
+                    gameState.misiones[numMision] = false;
+                    let btnEval = document.getElementById('btn-eval-m'+numMision);
+                    if(btnEval) btnEval.style.display = 'none';
+                    setTimeout(() => { volverHub(); }, 4000);
+                }
+            }
+        }
+
+        function actualizarHub() {
+            let intentadasFinalizadas = 0;
+            for(let i=1; i<=6; i++) {
+                const estado = gameState.misiones[i];
+                const int = gameState.intentos[i];
+                const tarjeta = document.getElementById('tarjeta-m'+i);
+                const badge = document.getElementById('badge-m'+i);
+                const btn = document.getElementById('btn-m'+i);
+
+                tarjeta.classList.remove('completada', 'fallada');
+                badge.style.display = 'none';
+
+                if(estado === true) {
+                    intentadasFinalizadas++;
+                    btn.disabled = true; btn.innerText = "🔒 Completada"; btn.classList.add('btn-deshabilitado');
+                    tarjeta.classList.add('completada'); badge.innerText = "¡Logrado! ✅"; badge.style.display = 'block';
+                } else if (estado === false) {
+                    intentadasFinalizadas++;
+                    btn.disabled = true; btn.innerText = "🔒 Bloqueada"; btn.classList.add('btn-deshabilitado');
+                    tarjeta.classList.add('fallada'); badge.innerText = "¡Fallado! ❌"; badge.style.display = 'block';
+                } else {
+                    if (int > 0) {
+                        btn.disabled = false; btn.innerText = `Reintentar (${3 - int}/3) ➡️`; btn.classList.remove('btn-deshabilitado');
+                    } else {
+                        btn.disabled = false; btn.innerText = "Jugar ➡️"; btn.classList.remove('btn-deshabilitado');
+                    }
+                }
+            }
+            document.getElementById('contador-progreso').innerText = intentadasFinalizadas;
+            if(intentadasFinalizadas === 6) {
+                const btnEval = document.getElementById('btn-evaluacion');
+                btnEval.disabled = false; btnEval.classList.remove('btn-deshabilitado');
+                btnEval.classList.add('btn'); btnEval.innerHTML = "📝 Iniciar Examen Final 🔓";
+                btnEval.style.background = "var(--color-exito)"; btnEval.classList.add('anim-pulse');
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function abrirMision(num) { 
+            if(num === 1) limpiarM1();
+            if(num === 2) limpiarM2();
+            if(num === 3) limpiarM3();
+            if(num === 4) limpiarM4();
+            if(num === 5) limpiarM5();
+            if(num === 6) limpiarM6();
+            mostrarPantalla('pantalla-m' + num); 
+        }
+
+        // --- M1: CINTA DE TIEMPO ---
+        const datosM1 = [
+            { txt: "Medición Numérica Excesiva", tipo: "cuanti" },
+            { txt: "Entrevistas a Profundidad", tipo: "cuali" },
+            { txt: "Muestra Probabilística Grande", tipo: "cuanti" },
+            { txt: "Diseño Flexible y Emergente", tipo: "cuali" }
+        ];
+        let indiceM1 = 0; let timerM1; let m1Activo = false;
+
+        function limpiarM1() {
+            indiceM1 = 0; m1Activo = false; clearTimeout(timerM1);
+            document.getElementById('m1-barra').classList.remove('animating-bar');
+            document.getElementById('m1-palabra').innerText = "¿Listo?";
+            document.getElementById('cinta-estado').innerText = "Palabra 1 de 4";
+            document.getElementById('btn-m1-cuanti').disabled = true;
+            document.getElementById('btn-m1-cuali').disabled = true;
+            document.getElementById('btn-m1-start').style.display = 'inline-block';
+            document.getElementById('feedback-m1').style.display = 'none';
+        }
+
+        function iniciarCinta() {
+            document.getElementById('btn-m1-start').style.display = 'none';
+            document.getElementById('btn-m1-cuanti').disabled = false;
+            document.getElementById('btn-m1-cuali').disabled = false;
+            lanzarPalabraM1();
+        }
+
+        function lanzarPalabraM1() {
+            if(indiceM1 >= 4) {
+                m1Activo = false; document.getElementById('m1-barra').classList.remove('animating-bar');
+                document.getElementById('btn-m1-cuanti').disabled = true; document.getElementById('btn-m1-cuali').disabled = true;
+                procesarIntento(1, true, 'feedback-m1', "¡Sobreviviste a la cinta! Reflejos metodológicos perfectos.", "");
+                return;
+            }
+            m1Activo = true;
+            document.getElementById('cinta-estado').innerText = `Palabra ${indiceM1 + 1} de 4`;
+            document.getElementById('m1-palabra').innerText = datosM1[indiceM1].txt;
+            
+            let barra = document.getElementById('m1-barra');
+            barra.classList.remove('animating-bar');
+            void barra.offsetWidth; // Trigger reflow
+            barra.classList.add('animating-bar');
+
+            timerM1 = setTimeout(() => {
+                // Se acabó el tiempo
+                if(m1Activo) {
+                    m1Activo = false; document.getElementById('btn-m1-cuanti').disabled = true; document.getElementById('btn-m1-cuali').disabled = true;
+                    procesarIntento(1, false, 'feedback-m1', "", "¡Se acabó el tiempo! Debes ser más rápido.");
+                }
+            }, 5000);
+        }
+
+        function cintaRespuesta(tipo) {
+            if(!m1Activo) return;
+            clearTimeout(timerM1);
+            if(datosM1[indiceM1].tipo === tipo) {
+                indiceM1++;
+                lanzarPalabraM1();
+            } else {
+                m1Activo = false; document.getElementById('m1-barra').classList.remove('animating-bar');
+                document.getElementById('btn-m1-cuanti').disabled = true; document.getElementById('btn-m1-cuali').disabled = true;
+                procesarIntento(1, false, 'feedback-m1', "", "Error. Esa característica pertenece al otro paradigma.");
+            }
+        }
+
+        // --- M2: DECODIFICADOR DE MATRIZ ---
+        const datosM2 = [
+            { txt: "98% de Eficiencia", cuali: false }, { txt: '"Sentí mucho miedo"', cuali: true }, { txt: "Media poblacional", cuali: false },
+            { txt: "Tasa de mortalidad", cuali: false }, { txt: "Diario de campo", cuali: true }, { txt: "Varianza y Desviación", cuali: false },
+            { txt: "Prueba T de Student", cuali: false }, { txt: "Observación participante", cuali: true }, { txt: "Relatos de vida", cuali: true }
+        ];
+
+        function limpiarM2() {
+            const matriz = document.getElementById('matriz-m2'); matriz.innerHTML = '';
+            shuffleArray([...datosM2]).forEach((d, i) => {
+                let div = document.createElement('div'); div.className = 'celda-hacker'; div.innerText = d.txt; div.dataset.cuali = d.cuali;
+                div.onclick = () => div.classList.toggle('hackeada');
+                matriz.appendChild(div);
+            });
+            document.getElementById('feedback-m2').style.display = 'none';
+            document.getElementById('btn-eval-m2').style.display = 'inline-block';
+        }
+
+        function evaluarM2() {
+            let celdas = document.querySelectorAll('.celda-hacker');
+            let correctasSelec = 0; let incorrectasSelec = 0;
+            celdas.forEach(c => {
+                let esCuali = c.dataset.cuali === 'true';
+                let estaSelect = c.classList.contains('hackeada');
+                if(esCuali && estaSelect) correctasSelec++;
+                if(!esCuali && estaSelect) incorrectasSelec++;
+            });
+
+            if(correctasSelec === 4 && incorrectasSelec === 0) {
+                document.getElementById('matriz-m2').style.borderColor = "var(--color-exito)";
+                procesarIntento(2, true, 'feedback-m2', "Sistema hackeado. Aislaste perfectamente los datos cualitativos.", "");
+            } else {
+                document.getElementById('matriz-m2').style.borderColor = "var(--color-error)";
+                document.getElementById('matriz-m2').classList.add('anim-shake');
+                procesarIntento(2, false, 'feedback-m2', "", "Fallo en el sistema. Seleccionaste datos cuantitativos o te faltaron cualitativos.");
+            }
+        }
+
+        // --- M3: EL LABERINTO METODOLÓGICO ---
+        const laberintoData = [
+            { preg: "Paso 1: Para tu estudio Cuantitativo, ¿qué tipo de muestra eliges?", op1: "Muestra Probabilística (Aleatoria)", v1: true, op2: "Muestra por Conveniencia (A dedo)", v2: false },
+            { preg: "Paso 2: ¿Qué instrumento usarás para recolectar los datos?", op1: "Entrevista Abierta de 2 horas", v1: false, op2: "Cuestionario Cerrado (Escala Likert)", v2: true },
+            { preg: "Paso 3: Ya tienes los datos. ¿Cómo los analizas?", op1: "Software Estadístico (SPSS)", v1: true, op2: "Análisis de Discurso y Categorías", v2: false }
+        ];
+        let pasoLab = 0;
+
+        function limpiarM3() {
+            pasoLab = 0; document.getElementById('feedback-m3').style.display = 'none';
+            cargarPasoLaberinto();
+        }
+
+        function cargarPasoLaberinto() {
+            if(pasoLab >= 3) {
+                procesarIntento(3, true, 'feedback-m3', "¡Saliste del laberinto! Tu diseño cuantitativo es impecable.", "");
+                document.getElementById('lab-room').style.display = 'none'; return;
+            }
+            document.getElementById('lab-room').style.display = 'block';
+            document.getElementById('lab-pregunta').innerText = laberintoData[pasoLab].preg;
+            let ops = document.getElementById('lab-opciones'); ops.innerHTML = '';
+            
+            // Randomizar orden de botones
+            let btns = [
+                `<button class="btn-lab" onclick="clickLaberinto(${laberintoData[pasoLab].v1})">A) ${laberintoData[pasoLab].op1}</button>`,
+                `<button class="btn-lab" onclick="clickLaberinto(${laberintoData[pasoLab].v2})">B) ${laberintoData[pasoLab].op2}</button>`
+            ];
+            ops.innerHTML = shuffleArray(btns).join('');
+        }
+
+        function clickLaberinto(esCorrecto) {
+            if(esCorrecto) {
+                pasoLab++; cargarPasoLaberinto();
+            } else {
+                document.getElementById('lab-room').classList.add('anim-shake');
+                document.getElementById('lab-opciones').innerHTML = '';
+                procesarIntento(3, false, 'feedback-m3', "", "Te perdiste en el laberinto. Esa decisión rompe la rigurosidad del enfoque Cuantitativo.");
+            }
+        }
+
+        // --- M4: RADAR DE HERRAMIENTAS ---
+        const instrumentosRadar = [
+            { txt: "Entrevista a Profundidad (No estructurada)", tipo: "cuali" },
+            { txt: "Cuestionario Estandarizado Múltiple", tipo: "cuanti" },
+            { txt: "Encuesta Demográfica + Grupos Focales", tipo: "mixto" }
+        ];
+        let indiceM4 = 0;
+
+        function limpiarM4() {
+            indiceM4 = 0; document.getElementById('feedback-m4').style.display = 'none';
+            document.querySelector('.radar-controles').style.display = 'flex';
+            cargarRadar();
+        }
+
+        function cargarRadar() {
+            if(indiceM4 >= 3) {
+                procesarIntento(4, true, 'feedback-m4', "Calibración perfecta. Identificas los instrumentos de cada paradigma.", "");
+                document.querySelector('.radar-controles').style.display = 'none'; return;
+            }
+            document.getElementById('m4-contador').innerText = `Instrumento ${indiceM4 + 1} de 3`;
+            document.getElementById('m4-instrumento').innerText = `"${instrumentosRadar[indiceM4].txt}"`;
+        }
+
+        function calibrarRadar(tipo) {
+            if(instrumentosRadar[indiceM4].tipo === tipo) {
+                indiceM4++; cargarRadar();
+            } else {
+                document.querySelector('.radar-box').classList.add('anim-shake');
+                document.querySelector('.radar-controles').style.display = 'none';
+                procesarIntento(4, false, 'feedback-m4', "", "Error de calibración. Ese instrumento pertenece a otro paradigma.");
+            }
+        }
+
+        // --- M5: PIRÁMIDE DEDUCTIVA ---
+        let nivelPiramide = 1; let ordenPiramide = [];
+        function limpiarM5(resetManual = false) {
+            nivelPiramide = 1; ordenPiramide = [];
+            for(let i=1; i<=4; i++) {
+                let b = document.getElementById('bloque-'+i); b.innerText = i + ". (Vacío)"; b.classList.remove('bloque-lleno');
+            }
+            document.querySelectorAll('.pieza-btn').forEach(btn => btn.style.display = 'inline-block');
+            document.getElementById('feedback-m5').style.display = 'none';
+            document.getElementById('btn-eval-m5').style.display = 'none';
+        }
+
+        function agregarBloque(btn, texto) {
+            if(nivelPiramide > 4) return;
+            let b = document.getElementById('bloque-'+nivelPiramide);
+            b.innerText = nivelPiramide + ". " + texto; b.classList.add('bloque-lleno');
+            ordenPiramide.push(texto); btn.style.display = 'none'; nivelPiramide++;
+            if(nivelPiramide > 4) { document.getElementById('btn-eval-m5').style.display = 'inline-block'; document.getElementById('btn-eval-m5').classList.add('anim-pulse'); }
+        }
+
+        function evaluarM5() {
+            // Deductivo: Teoría -> Hipótesis -> Datos -> Confirmación
+            const c1 = ordenPiramide[0].includes('Teoría');
+            const c2 = ordenPiramide[1].includes('Hipótesis');
+            const c3 = ordenPiramide[2].includes('Datos');
+            const c4 = ordenPiramide[3].includes('Confirmación');
+            procesarIntento(5, (c1 && c2 && c3 && c4), 'feedback-m5', "Pirámide sólida. El método deductivo baja de la teoría a los datos.", "Estructura colapsada. El orden deductivo es: Teoría -> Hipótesis -> Datos -> Confirmación.");
+        }
+
+        // --- M6: LA LICUADORA MIXTA ---
+        let ingCuanti = { txt: null, isCorrect: false }; let ingCuali = { txt: null, isCorrect: false };
+
+        function limpiarM6() {
+            ingCuanti = { txt: null, isCorrect: false }; ingCuali = { txt: null, isCorrect: false };
+            document.getElementById('slot-cuanti').innerHTML = '<span style="font-size:3rem;">📊</span><br>+ Agregar Técnica Cuantitativa'; document.getElementById('slot-cuanti').classList.remove('ing-activo');
+            document.getElementById('slot-cuali').innerHTML = '<span style="font-size:3rem;">🗣️</span><br>+ Agregar Técnica Cualitativa'; document.getElementById('slot-cuali').classList.remove('ing-activo');
+            document.getElementById('feedback-m6').style.display = 'none';
+            document.getElementById('btn-eval-m6').style.display = 'inline-block';
+        }
+
+        function abrirModalLic(tipo) { document.getElementById('modal-lic-'+tipo).style.display = 'flex'; }
+        function cerrarModalesLic() { document.querySelectorAll('.modal-seleccion').forEach(m => m.style.display = 'none'); }
+
+        function seleccionarIngrediente(tipo, texto, isCorrect) {
+            cerrarModalesLic();
+            let slot = document.getElementById('slot-'+tipo);
+            slot.innerHTML = `<span style="font-size:2rem;">✅</span><br>${texto}`;
+            slot.classList.add('ing-activo');
+            if(tipo === 'cuanti') ingCuanti = { txt: texto, isCorrect: isCorrect };
+            if(tipo === 'cuali') ingCuali = { txt: texto, isCorrect: isCorrect };
+        }
+
+        function evaluarM6() {
+            if(!ingCuanti.txt || !ingCuali.txt) return alert("Agrega ambos ingredientes a la licuadora.");
+            if(ingCuanti.isCorrect && ingCuali.isCorrect) {
+                procesarIntento(6, true, 'feedback-m6', "¡Mezcla perfecta! Has logrado una Triangulación Concurrente ideal.", "");
+            } else {
+                procesarIntento(6, false, 'feedback-m6', "", "Cortocircuito. Seleccionaste técnicas equivocadas o que no corresponden al paradigma que pedía el slot.");
+            }
+        }
+
+        // --- 6. EXAMEN FINAL CON EMOJIS EN RESPUESTA ---
+        const exData = [
+            { id: 1, c: "Enfoque Cuantitativo", d: "Mide fenómenos, usa estadística y prueba hipótesis.", em: "📊" },
+            { id: 2, c: "Enfoque Cualitativo", d: "Explora fenómenos en profundidad, extrae significados de los datos.", em: "🗣️" },
+            { id: 3, c: "Enfoque Mixto", d: "Combina recolección numérica y narrativa en un mismo estudio.", em: "🌪️" },
+            { id: 4, c: "Lógica Deductiva", d: "Va de la teoría general a los datos particulares.", em: "🔻" },
+            { id: 5, c: "Lógica Inductiva", d: "Va de los datos particulares a generar una teoría general.", em: "🔺" },
+            { id: 6, c: "SPSS", d: "Software especializado en análisis estadístico (Cuanti).", em: "💻" },
+            { id: 7, c: "Atlas.ti", d: "Software especializado en categorizar texto y voz (Cuali).", em: "📝" },
+            { id: 8, c: "Muestra Probabilística", d: "Todos tienen la misma opción de ser elegidos al azar.", em: "🎲" },
+            { id: 9, c: "Diseño Emergente", d: "La investigación es flexible y se adapta sobre la marcha.", em: "🌱" },
+            { id: 10, c: "Triangulación", d: "Uso de múltiples métodos para cruzar resultados y dar mayor validez.", em: "📐" }
+        ];
+
+        let exActivo = null; let exAciertos = 0; let exErr = 0; let exTerm = false;
+
+        function abrirEvaluacion() { mostrarPantalla('pantalla-evaluacion'); const colC = document.getElementById('col-conceptos'); const colD = document.getElementById('col-definiciones'); colC.innerHTML = '<h3 style="background:var(--color-primario); color:white; padding:10px; border-radius:5px;">🧠 Conceptos</h3>'; colD.innerHTML = '<h3 style="background:var(--color-secundario); color:white; padding:10px; border-radius:5px;">📖 Definiciones</h3>'; exAciertos=0; exErr=0; exTerm=false; exActivo=null; document.getElementById('estado-errores').innerText = "Errores: 0 / 5"; document.getElementById('estado-errores').className = ""; document.getElementById('btn-terminar-examen').style.display = 'none'; document.getElementById('btn-reiniciar-app').style.display = 'none'; document.getElementById('feedback-examen').style.display = 'none'; let conc = shuffleArray([...exData]); let defi = shuffleArray([...exData]); conc.forEach(i => { let btn = document.createElement('button'); btn.className = 'concepto-btn'; btn.id = 'c-' + i.id; btn.innerText = i.c; btn.onclick = () => { document.querySelectorAll('.concepto-btn').forEach(b=>b.classList.remove('activo')); btn.classList.add('activo'); exActivo = { btn: btn, id: i.id, txt: i.c, em: i.em }; }; colC.appendChild(btn); }); defi.forEach(i => { let slot = document.createElement('div'); slot.className = 'definicion-slot'; slot.innerHTML = `<div style="font-style:italic;">"${i.d}"</div><div class="info-slot" style="margin-top:10px; font-size:0.9rem; color:#7f8c8d;">Clic aquí para emparejar</div>`; slot.onclick = () => emparejarEx(slot, i.id); colD.appendChild(slot); }); }
+
+        function emparejarEx(slot, idDef) {
+            const f = document.getElementById('feedback-examen');
+            if(!exActivo || slot.classList.contains('lleno') || exTerm) return; 
+
+            if(exActivo.id === idDef) {
+                slot.classList.add('lleno');
+                slot.innerHTML = `<span class="badge-respuesta">${exActivo.em} ${exActivo.txt}</span><br><div style="font-style:italic; margin-top:5px;">"${exData.find(x=>x.id===idDef).d}"</div>`;
+                exActivo.btn.classList.add('emparejado'); 
+                f.className='feedback-box feedback-correcto'; f.innerText=`¡Correcto! ${exActivo.em}`; f.style.display="block";
+                exActivo = null; exAciertos++;
+                if(exAciertos === 10) {
+                    f.innerHTML = "🎉 ¡EXCELENTE! Has terminado con éxito."; exTerm = true;
+                    document.getElementById('btn-terminar-examen').style.display = 'inline-block';
+                    document.getElementById('btn-reiniciar-app').style.display = 'inline-block';
+                }
+            } else {
+                exErr++; let st = document.getElementById('estado-errores'); st.innerText = `Errores: ${exErr} / 5`;
+                st.classList.remove('anim-shake'); void st.offsetWidth; st.classList.add('anim-shake');
+                if(exErr >= 5) {
+                    f.className='feedback-box feedback-incorrecto anim-shake'; f.innerHTML = "❌ Límite de 5 errores alcanzado. Examen finalizado."; f.style.display="block"; exTerm = true;
+                    document.getElementById('btn-terminar-examen').style.display = 'inline-block'; document.getElementById('btn-reiniciar-app').style.display = 'inline-block';
+                } else {
+                    f.className='feedback-box feedback-incorrecto'; f.innerText=`Incorrecto. Llevas ${exErr} de 5 errores.`; f.style.display="block";
+                }
+                exActivo.btn.classList.remove('activo'); exActivo = null;
+            }
+        }
+
+        // --- 7. DESCARGA AUTOMÁTICA OFFLINE (VÍA CANVAS) ---
+        function generarYDescargarCertificado() {
+            const mins = Math.round((Date.now() - gameState.inicioMs) / 60000);
+            let gan = Object.values(gameState.misiones).filter(v => v === true).length;
+            let calif = exAciertos * 10;
+            let msj = exAciertos === 10 ? "(Emparejamiento Perfecto)" : "(Incompleto por Errores)";
+            let fec = new Date().toLocaleDateString('es-ES');
+
+            const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d');
+            canvas.width = 1200; canvas.height = 850;
+
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 12; ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80); ctx.lineWidth = 4; ctx.strokeRect(60, 60, canvas.width - 120, canvas.height - 120);
+
+            ctx.textAlign = 'center'; ctx.fillStyle = '#2c3e50'; ctx.font = 'bold 55px "Times New Roman"'; ctx.fillText('CERTIFICADO DE EXCELENCIA', canvas.width/2, 160);
+            ctx.fillStyle = '#7f8c8d'; ctx.font = '35px "Times New Roman"'; ctx.fillText('Módulo: Unidad 5 - Enfoques Metodológicos', canvas.width/2, 220);
+            ctx.fillStyle = '#2c3e50'; ctx.font = '28px "Times New Roman"'; ctx.fillText('Se certifica que:', canvas.width/2, 300);
+
+            ctx.fillStyle = '#3498db'; ctx.font = 'bold 60px "Times New Roman"'; ctx.fillText(gameState.nombre, canvas.width/2, 380);
+            const met = ctx.measureText(gameState.nombre); ctx.strokeStyle = '#f39c12'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(canvas.width/2 - met.width/2 - 20, 395); ctx.lineTo(canvas.width/2 + met.width/2 + 20, 395); ctx.stroke();
+
+            ctx.fillStyle = '#2c3e50'; ctx.font = '26px "Times New Roman"'; ctx.fillText('Ha participado y completado las misiones gamificadas y el examen', canvas.width/2, 450); ctx.fillText('final en modalidad autónoma (Offline).', canvas.width/2, 490);
+
+            ctx.fillStyle = '#f9f9f9'; ctx.fillRect(150, 540, 900, 150); ctx.strokeStyle = '#cccccc'; ctx.lineWidth = 2; ctx.strokeRect(150, 540, 900, 150);
+            ctx.textAlign = 'left'; ctx.fillStyle = '#2c3e50'; ctx.font = '24px "Times New Roman"';
+            ctx.fillText(`📅 Fecha de Expedición: ${fec}`, 180, 585); ctx.fillText(`⏱️ Tiempo Invertido: ${mins < 1 ? "< 1" : mins} minutos`, 180, 625); ctx.fillText(`✅ Misiones Superadas: ${gan}/6`, 180, 665);
+            ctx.textAlign = 'right'; ctx.fillText(`💯 Calificación Examen: ${calif}/100`, 1020, 605); ctx.font = 'italic 20px "Times New Roman"'; ctx.fillText(msj, 1020, 645);
+
+            ctx.textAlign = 'center'; ctx.fillStyle = '#000000'; ctx.font = 'bold 24px "Times New Roman"'; ctx.fillText('Aslin Gonzalo Botello Plata', canvas.width/2, 780); ctx.font = '20px "Times New Roman"'; ctx.fillStyle = '#555555'; ctx.fillText('Desarrollador y Docente Titular', canvas.width/2, 810);
+            ctx.strokeStyle = '#000000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(canvas.width/2 - 180, 750); ctx.lineTo(canvas.width/2 + 180, 750); ctx.stroke();
+
+            const url = canvas.toDataURL('image/png'); const link = document.createElement('a'); link.href = url;
+            link.download = `Certificado_Unidad5_Enfoques_${gameState.nombre.replace(/\s+/g, '_')}.png`;
+            document.body.appendChild(link); link.click(); document.body.removeChild(link);
+
+            const fb = document.getElementById('feedback-examen'); fb.className = 'feedback-box feedback-correcto anim-pulse'; fb.innerHTML = "🎉 ¡Certificado descargado automáticamente!"; fb.style.display = "block";
+        }
+    </script>
+</body>
+</html>
